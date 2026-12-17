@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 
 public class CleaspfabricClient implements ClientModInitializer {
 
-    public static final Logger LOGGER = LoggerFactory.getLogger("invisnametag");
+    public static final Logger LOGGER = LoggerFactory.getLogger("invistags");
 
     /** The toggles the {@code I} keybind flips together. */
     private static final Set<Toggle> KEYBIND_GROUP =
@@ -39,7 +39,7 @@ public class CleaspfabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("InvisNametag loaded. Invisible players can no longer hide.");
+        LOGGER.info("InvisTags loaded. Invisible players can no longer hide.");
         ModConfig.load();
 
         KeyBinding.Category category = KeyBinding.Category.create(
@@ -104,46 +104,53 @@ public class CleaspfabricClient implements ClientModInitializer {
     }
 
     private static int report(Toggle toggle, FabricClientCommandSource source) {
-        source.sendFeedback(Text.literal(
-            toggle.feedbackLabel() + ": " + onOff(ModConfig.get(toggle))));
+        source.sendFeedback(Text.translatable(
+            "message.invistags.report",
+            toggle.feedbackLabel(),
+            onOff(ModConfig.get(toggle))));
         return 1;
     }
 
     private static int apply(Toggle toggle, boolean value, FabricClientCommandSource source) {
         ModConfig.set(toggle, value);
         boolean saved = ModConfig.save();
-        source.sendFeedback(Text.literal(
-            toggle.feedbackLabel() + " set to " + onOff(value) + " "
-                + persistenceNote(saved, toggle != Toggle.REMEMBER)));
+        source.sendFeedback(Text.translatable(
+            "message.invistags.apply",
+            toggle.feedbackLabel(),
+            onOff(value),
+            persistenceNote(saved, toggle != Toggle.REMEMBER)));
         return 1;
     }
 
+    private static Text persistenceNote(boolean saved, boolean gatedByRemember) {
+        if (!saved) {
+            return Text.literal("§c").append(Text.translatable("message.invistags.save_failed"));
+        }
+        if (gatedByRemember && !ModConfig.get(Toggle.REMEMBER)) {
+            return Text.literal("§7").append(Text.translatable("message.invistags.not_saved_remember_off"));
+        }
+        return Text.literal("§7").append(Text.translatable("message.invistags.saved"));
+    }
+
     private static int status(FabricClientCommandSource source) {
-        source.sendFeedback(Text.literal("§6=== InvisTags Config ==="));
+        source.sendFeedback(Text.literal("§6").append(
+            Text.translatable("message.invistags.status.header")));
         for (Toggle toggle : Toggle.values()) {
-            source.sendFeedback(Text.literal(
-                toggle.statusLabel() + ": " + onOff(ModConfig.get(toggle))));
+            source.sendFeedback(Text.translatable(
+                "message.invistags.report",
+                toggle.statusLabel(),
+                onOff(ModConfig.get(toggle))));
         }
         String names = Arrays.stream(Toggle.values())
             .map(Toggle::commandName)
             .collect(Collectors.joining("|"));
-        source.sendFeedback(Text.literal(
-            "§7Use /invis " + names + " [true|false], or /invis config"));
+        source.sendFeedback(Text.literal("§7").append(
+            Text.translatable("message.invistags.status.usage", names)));
         return 1;
     }
 
     private static String onOff(boolean value) {
         return value ? "§aON" : "§cOFF";
-    }
-
-    private static String persistenceNote(boolean saved, boolean gatedByRemember) {
-        if (!saved) {
-            return "§7(save failed)";
-        }
-        if (gatedByRemember && !ModConfig.get(Toggle.REMEMBER)) {
-            return "§7(not saved: remember is off)";
-        }
-        return "§7(saved)";
     }
 
     private static void toggleGroup(MinecraftClient client) {
@@ -155,7 +162,7 @@ public class CleaspfabricClient implements ClientModInitializer {
             client.player.sendMessage(Text.translatable(
                 "message.invistags.toggled",
                 Text.translatable(enabled ? "message.invistags.on" : "message.invistags.off")
-            ).append(" " + persistenceNote(saved, true)), true);
+            ).copy().append(Text.literal(" ")).append(persistenceNote(saved, true)), true);
         }
     }
 }

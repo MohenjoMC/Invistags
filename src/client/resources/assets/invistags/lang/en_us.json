@@ -7,7 +7,7 @@
   "config.invistags.showInvisibleSkin": "Reveal invisible player skins",
   "config.invistags.showInvisibleSkin.tooltip": "Renders the body and skin of invisible players at full opacity.",
   "config.invistags.showInvisibleNametag": "Show invisible player nametags",
-  "config.invistags.showInvisibleNametag.tooltip": "Forces nametags above invisible players to render at full opacity, at any distance.",
+  "config.invistags.showInvisibleNametag.tooltip": "Forces nametags above invisible players to render at full opacity, within the vanilla 64-block name-tag range.",
   "config.invistags.showInvisibleMobs": "Reveal invisible mobs",
   "config.invistags.showInvisibleMobs.tooltip": "Renders invisible mobs at full opacity and shows nametags for custom-named invisible mobs.",
   "config.invistags.showInvisibleGear": "Reveal invisible players' armour and held items",
@@ -16,9 +16,16 @@
   "config.invistags.toastInvisiblePlayers.tooltip": "Shows a toast with the player's name and head the first time an invisible player comes within 64 blocks. Each invisibility is announced once.",
   "config.invistags.rememberState": "Remember state between launches",
   "config.invistags.rememberState.tooltip": "On by default. When off, skins, nametags, mobs, gear and the invisible-player toast always start disabled. Turn it on to keep the current toggles across restarts.",
-  "config.invistags.hint": "Keys can be changed in Options > Controls > Key Binds. Mob reveal and the invisible-player toast are config/command only.",
+  "config.invistags.hint": "All features can be toggled here or with /invis. Keys can be changed in Options > Controls > Key Binds.",
   "message.invistags.toast.invisible": "is invisible nearby",
   "message.invistags.toggled": "InvisTags: %s",
   "message.invistags.on": "ON",
-  "message.invistags.off": "OFF"
+  "message.invistags.off": "OFF",
+  "message.invistags.report": "%s: %s",
+  "message.invistags.apply": "%s set to %s %s",
+  "message.invistags.status.header": "=== InvisTags Config ===",
+  "message.invistags.status.usage": "Use /invis %s [true|false], or /invis config",
+  "message.invistags.saved": "(saved)",
+  "message.invistags.save_failed": "(save failed)",
+  "message.invistags.not_saved_remember_off": "(not saved: remember is off)"
 }

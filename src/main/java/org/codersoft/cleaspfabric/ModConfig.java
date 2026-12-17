@@ -21,7 +21,7 @@ import java.util.Map;
  */
 public final class ModConfig {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("invisnametag");
+    private static final Logger LOGGER = LoggerFactory.getLogger("invistags");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private static final Map<Toggle, Boolean> VALUES = new EnumMap<>(Toggle.class);
