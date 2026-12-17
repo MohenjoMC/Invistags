@@ -6,7 +6,7 @@ A **client-side Fabric mod** that forces nametags, player skins, armour and held
 
 > **Stable 1.3.x.** A two-player run over the network restored a bot's stripped gear on screen. The invisible-player toast replaces the removed vanished-player flag.
 
-Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, and **26.3**.
+Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, **26.3**, and **26.4**.
 
 ## Features
 
@@ -23,14 +23,14 @@ Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, and **26.3**.
 
 ## Requirements
 
-| Dependency | 1.21.11 | 26.1.2 | 26.2 | 26.3 |
-|---|---|---|---|---|
-| Minecraft | `1.21.11` | `26.1.2` | `26.2` | `26.3` |
-| Fabric Loader | `>=0.19.3` | `>=0.19.3` | `>=0.19.3` | `>=0.19.3` |
-| Fabric API | `0.141.4+1.21.11` | `0.152.1+26.1.2` | `0.152.2+26.2` | `0.164.0+26.3` |
-| Java (JDK) | `21` | `25` | `25` | `25` |
+| Dependency | 1.21.11 | 26.1.2 | 26.2 | 26.3 | 26.4 |
+|---|---|---|---|---|---|
+| Minecraft | `1.21.11` | `26.1.2` | `26.2` | `26.3` | `26.4` |
+| Fabric Loader | `>=0.19.3` | `>=0.19.3` | `>=0.19.3` | `>=0.19.3` | `>=0.19.3` |
+| Fabric API | `0.141.4+1.21.11` | `0.152.1+26.1.2` | `0.152.2+26.2` | `0.164.0+26.3` | `0.169.4+26.4` |
+| Java (JDK) | `21` | `25` | `25` | `25` | `25` |
 
-**Cloth Config is required** for the config screen (`21.11.153` on 1.21.11, `26.2.155` on 26.2, `26.3.159` on 26.3). **Mod Menu is optional** — install it to reach the config screen from the Mods list; the `O` keybind and `/invis config` work without it.
+**Cloth Config is required** for the config screen (`21.11.153` on 1.21.11, `26.2.155` on 26.2, `26.3.159` on 26.3, `26.4.173` on 26.4). **Mod Menu is optional** — install it to reach the config screen from the Mods list; the `O` keybind and `/invis config` work without it.
 
 ## Version Branches
 
@@ -40,6 +40,7 @@ Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, and **26.3**.
 | `26.1` | 26.1.2 | Avatar API, unobfuscated mappings, Fabric Loom |
 | `26` | 26.2 | Avatar API, unobfuscated mappings, Fabric Loom |
 | `26.3` | 26.3 | Avatar API, SDL keyboard input, unobfuscated mappings, Fabric Loom |
+| `26.4` | 26.4 | Avatar API, unobfuscated mappings, Fabric Loom |
 
 ## Building from Source
 
@@ -57,6 +58,7 @@ git checkout main     # MC 1.21.11  (default)
 git checkout 26.1     # MC 26.1.2
 git checkout 26       # MC 26.2
 git checkout 26.3     # MC 26.3
+git checkout 26.4     # MC 26.4
 ```
 
 ### 3. Build the Mod
@@ -76,7 +78,7 @@ The first build will download Gradle, Minecraft assets, and all dependencies.
 ### 4. Locate the Build Artifact
 
 ```
-build/libs/invistags-1.3.1.jar
+build/libs/invistags-1.3.2.jar
 ```
 
 ## Installation
@@ -95,12 +97,12 @@ Copy the built JAR to your Minecraft `mods` folder:
 
 **Linux / macOS:**
 ```bash
-cp build/libs/invistags-1.3.1.jar ~/.minecraft/mods/
+cp build/libs/invistags-1.3.2.jar ~/.minecraft/mods/
 ```
 
 **Windows:**
 ```cmd
-copy build\libs\invistags-1.3.1.jar %appdata%\.minecraft\mods\
+copy build\libs\invistags-1.3.2.jar %appdata%\.minecraft\mods\
 ```
 
 Your `mods` folder should contain at minimum:
@@ -108,7 +110,7 @@ Your `mods` folder should contain at minimum:
 ```
 mods/
 ├── fabric-api-<version>.jar
-└── invistags-1.3.1.jar
+└── invistags-1.3.2.jar
 ```
 
 ### 4. Launch

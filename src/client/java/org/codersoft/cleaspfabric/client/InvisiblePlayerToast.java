@@ -2,8 +2,8 @@ package org.codersoft.cleaspfabric.client;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.SystemToast;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.PlayerSkin;
 
@@ -36,7 +36,7 @@ public final class InvisiblePlayerToast extends SystemToast {
         super.extractRenderState(graphics, font, fullyVisibleForMs);
         if (skin != null) {
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 skin.body().texturePath(),
                 ICON_X,
                 ICON_Y,
