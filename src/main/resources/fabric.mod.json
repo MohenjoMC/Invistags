@@ -5,10 +5,14 @@
   "name": "Invistags",
   "description": "Always shows nametags/skins of invisible players at full opacity. These Features are Toggleable.",
   "authors": ["CoderSoft"],
-  "contact": {},
+  "contact": {
+    "homepage": "https://modrinth.com/mod/invistags",
+    "sources": "https://github.com/MohenjoMC/Invistags",
+    "issues": "https://github.com/MohenjoMC/Invistags/issues"
+  },
   "license": "All-Rights-Reserved",
   "icon": "assets/invistags/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "fabric-datagen": [
       "org.codersoft.cleaspfabric.client.CleaspfabricDataGenerator"

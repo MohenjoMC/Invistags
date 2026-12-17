@@ -101,40 +101,48 @@ public class CleaspfabricClient implements ClientModInitializer {
     }
 
     private static int report(Toggle toggle, FabricClientCommandSource source) {
-        source.sendFeedback(Component.literal(
-            toggle.feedbackLabel() + ": " + onOff(ModConfig.get(toggle))));
+        source.sendFeedback(Component.translatable(
+            "message.invistags.report",
+            toggle.feedbackLabel(),
+            onOff(ModConfig.get(toggle))));
         return 1;
     }
 
     private static int apply(Toggle toggle, boolean value, FabricClientCommandSource source) {
         ModConfig.set(toggle, value);
         boolean saved = ModConfig.save();
-        source.sendFeedback(Component.literal(
-            toggle.feedbackLabel() + " set to " + onOff(value) + " "
-                + persistenceNote(saved, toggle != Toggle.REMEMBER)));
+        source.sendFeedback(Component.translatable(
+            "message.invistags.apply",
+            toggle.feedbackLabel(),
+            onOff(value),
+            persistenceNote(saved, toggle != Toggle.REMEMBER)));
         return 1;
     }
 
-    private static String persistenceNote(boolean saved, boolean gatedByRemember) {
+    private static Component persistenceNote(boolean saved, boolean gatedByRemember) {
         if (!saved) {
-            return "§c(save failed)";
+            return Component.literal("§c").append(Component.translatable("message.invistags.save_failed"));
         }
-        return gatedByRemember && !ModConfig.get(Toggle.REMEMBER)
-            ? "§7(not saved: remember is off)"
-            : "§7(saved)";
+        if (gatedByRemember && !ModConfig.get(Toggle.REMEMBER)) {
+            return Component.literal("§7").append(Component.translatable("message.invistags.not_saved_remember_off"));
+        }
+        return Component.literal("§7").append(Component.translatable("message.invistags.saved"));
     }
 
     private static int status(FabricClientCommandSource source) {
-        source.sendFeedback(Component.literal("§6=== InvisTags Config ==="));
+        source.sendFeedback(Component.literal("§6").append(
+            Component.translatable("message.invistags.status.header")));
         for (Toggle toggle : Toggle.values()) {
-            source.sendFeedback(Component.literal(
-                toggle.statusLabel() + ": " + onOff(ModConfig.get(toggle))));
+            source.sendFeedback(Component.translatable(
+                "message.invistags.report",
+                toggle.statusLabel(),
+                onOff(ModConfig.get(toggle))));
         }
         String names = Arrays.stream(Toggle.values())
             .map(Toggle::commandName)
             .collect(Collectors.joining("|"));
-        source.sendFeedback(Component.literal(
-            "§7Use /invis " + names + " [true|false], or /invis config"));
+        source.sendFeedback(Component.literal("§7").append(
+            Component.translatable("message.invistags.status.usage", names)));
         return 1;
     }
 
@@ -145,13 +153,13 @@ public class CleaspfabricClient implements ClientModInitializer {
     private static void toggleGroup(Minecraft client) {
         boolean enabled = !KEYBIND_GROUP.stream().allMatch(ModConfig::get);
         KEYBIND_GROUP.forEach(toggle -> ModConfig.set(toggle, enabled));
-        ModConfig.save();
+        boolean saved = ModConfig.save();
 
         if (client.player != null) {
             client.gui.hud.setOverlayMessage(Component.translatable(
                 "message.invistags.toggled",
                 Component.translatable(enabled ? "message.invistags.on" : "message.invistags.off")
-            ), false);
+            ).copy().append(Component.literal(" ")).append(persistenceNote(saved, true)), false);
         }
     }
 }
