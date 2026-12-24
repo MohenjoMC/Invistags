@@ -4,7 +4,7 @@
 
 A **client-side Fabric mod** that forces nametags, player skins, armour and held items of invisible players to render, and raises a toast with the player's name and head when an invisible player comes near. All features are toggleable at runtime via the `/invis` command.
 
-> **Stable 1.3.x.** A two-player run over the network restored a bot's stripped gear on screen. The invisible-player toast replaces the removed vanished-player flag.
+> **Unstable (beta) 1.3.x.** A two-player run over the network restored a bot's stripped gear on screen. The invisible-player toast replaces the removed vanished-player flag.
 
 Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, **26.3**, and **26.4**.
 

@@ -38,9 +38,12 @@ public class LabelSneakMixin {
         if (notSneaking || !ModConfig.get(Toggle.NAMETAG)) {
             return notSneaking;
         }
+        if (!(state instanceof InvisibleRenderState invisibleState)) {
+            return notSneaking;
+        }
         NametagPolicy.Decision decision = NametagPolicy.decide(
             NametagPolicy.Subject.player(
-                ((InvisibleRenderState) state).invistags$wasInvisible(), false),
+                invisibleState.invistags$wasInvisible(), false),
             true,
             ModConfig.get(Toggle.MOBS));
         return decision.seeThrough();

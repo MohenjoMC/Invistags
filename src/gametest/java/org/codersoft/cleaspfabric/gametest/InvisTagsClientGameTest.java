@@ -68,6 +68,14 @@ public final class InvisTagsClientGameTest implements FabricClientGameTest {
             }
             context.takeScreenshot("invistags-invisible-mob");
 
+            // A named TNT entity has a non-living render state. The label policy must
+            // leave it alone instead of casting it to InvisibleRenderState.
+            singleplayer.getServer().runCommand(
+                "execute at @a run summon minecraft:tnt ^ ^ ^3 "
+                    + "{CustomName:'Boom',CustomNameVisible:1b,Fuse:300}");
+            context.waitTicks(20);
+            context.takeScreenshot("invistags-named-tnt");
+
             // Render a toast with a real skin so the head + name path is exercised
             // even though a singleplayer world only contains the local player.
             context.runOnClient(client -> InvisiblePlayerNotifier.showPreview(client, client.player));
