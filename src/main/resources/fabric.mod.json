@@ -3,7 +3,7 @@
   "id": "invistags",
   "version": "${version}",
   "name": "Invistags",
-  "description": "Always shows nametags/skins of invisible players at full opacity. These Features are Toggleable.",
+  "description": "Reveals invisible players' nametags, skins and gear.",
   "authors": ["CoderSoft"],
   "contact": {
     "homepage": "https://modrinth.com/mod/invistags",
