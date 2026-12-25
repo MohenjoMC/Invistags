@@ -4,7 +4,7 @@
 
 A **client-side Fabric mod** that forces nametags, player skins, armour and held items of invisible players to render, and raises a toast with the player's name and head when an invisible player comes near. All features are toggleable at runtime via the `/invis` command.
 
-> **Unstable (beta) 1.3.x.** A two-player run over the network restored a bot's stripped gear on screen. The invisible-player toast replaces the removed vanished-player flag.
+> **Stable 1.3.3.** Fixes the named-TNT crash from the 1.3.2 beta. A two-player run over the network restored a bot's stripped gear on screen. The invisible-player toast replaces the removed vanished-player flag.
 
 Built for **Minecraft 1.21.11**, **26.1.2**, **26.2**, **26.3**, and **26.4**.
 
@@ -78,7 +78,7 @@ The first build will download Gradle, Minecraft assets, and all dependencies.
 ### 4. Locate the Build Artifact
 
 ```
-build/libs/invistags-1.3.2.jar
+build/libs/invistags-1.3.3.jar
 ```
 
 ## Installation
@@ -97,12 +97,12 @@ Copy the built JAR to your Minecraft `mods` folder:
 
 **Linux / macOS:**
 ```bash
-cp build/libs/invistags-1.3.2.jar ~/.minecraft/mods/
+cp build/libs/invistags-1.3.3.jar ~/.minecraft/mods/
 ```
 
 **Windows:**
 ```cmd
-copy build\libs\invistags-1.3.2.jar %appdata%\.minecraft\mods\
+copy build\libs\invistags-1.3.3.jar %appdata%\.minecraft\mods\
 ```
 
 Your `mods` folder should contain at minimum:
@@ -110,7 +110,7 @@ Your `mods` folder should contain at minimum:
 ```
 mods/
 ├── fabric-api-<version>.jar
-└── invistags-1.3.2.jar
+└── invistags-1.3.3.jar
 ```
 
 ### 4. Launch
