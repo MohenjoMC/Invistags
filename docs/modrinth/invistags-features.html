@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1000px">
+  <meta name="imgtl:height" content="4300px">
+  <link rel="stylesheet" href="/__imgtl/effects.css">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-2: #ebe6da;
+      --ink: #0d161e;
+      --ink-2: #14222d;
+      --cyan: #0cc9f2;
+      --cyan-ink: #046b84;
+      --muted: #56616a;
+      --muted-inv: #93a2ac;
+      --line: rgba(13, 22, 30, .17);
+      --line-inv: rgba(244, 241, 233, .17);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--paper); }
+    body {
+      color: var(--ink);
+      font-family: var(--imgtl-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--imgtl-mono); }
+    .serif { font-family: var(--imgtl-serif); font-style: italic; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 48px 64px 56px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--imgtl-mono);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .16em;
+    }
+    .brand img {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--ink);
+      display: block;
+    }
+    .topbar-meta {
+      font-family: var(--imgtl-mono);
+      font-size: 11.5px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .topbar-meta b { color: var(--ink); }
+
+    .eyebrow {
+      margin-top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--imgtl-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--cyan-ink);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 11px; height: 11px;
+      background: var(--cyan);
+      border: 1px solid var(--ink);
+    }
+    .wordmark {
+      margin-top: 10px;
+      font-size: 162px;
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: .92;
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+    }
+    .wordmark .w-tags {
+      background: var(--cyan);
+      color: var(--ink);
+      padding: .02em .055em .065em .05em;
+      margin-left: .03em;
+      line-height: 1;
+    }
+    .wordmark .w-dot {
+      color: var(--cyan);
+      margin-left: 2px;
+    }
+
+    .hero-lede {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 44px;
+      align-items: end;
+    }
+    .hero-lede h2 {
+      font-size: 47px;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+    .hero-lede h2 em {
+      font-family: var(--imgtl-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      color: var(--cyan-ink);
+      letter-spacing: -.01em;
+    }
+    .hero-lede p {
+      font-size: 17.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .hero-lede p b { color: var(--ink); font-weight: 600; }
+
+    .hero-diagram {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 640px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .frame {
+      position: relative;
+      width: 640px;
+      height: 340px;
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--cyan);
+      background: #79a875;
+    }
+    .frame > img {
+      width: 640px; height: 340px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .mark {
+      position: absolute;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 0 1px rgba(13,22,30,.65);
+    }
+    .mark .num {
+      position: absolute;
+      width: 25px; height: 25px;
+      background: var(--cyan);
+      color: var(--ink);
+      font-family: var(--imgtl-mono);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink);
+      line-height: 1;
+    }
+    .m1 { left: 262px; top: 76px; width: 116px; height: 28px; }
+    .m1 .num { right: -14px; top: -15px; }
+    .m2 { left: 253px; top: 110px; width: 116px; height: 152px; }
+    .m2 .num { left: -14px; bottom: -14px; }
+    .m3 { left: 308px; top: 34px; width: 49px; height: 40px; }
+    .m3 .num { left: -14px; top: -15px; }
+
+    .notes {
+      padding-top: 4px;
+    }
+    .notes-head {
+      font-family: var(--imgtl-mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .note {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .note .n {
+      width: 24px; height: 24px;
+      background: var(--cyan);
+      border: 1.5px solid var(--ink);
+      font-family: var(--imgtl-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .note h3 {
+      font-family: var(--imgtl-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .note p {
+      font-size: 15px;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+    .notes-foot {
+      margin-top: 14px;
+      font-family: var(--imgtl-mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .stats {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat {
+      padding: 20px 0 22px 18px;
+      border-left: 1px solid var(--line);
+    }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat b {
+      display: block;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      font-family: var(--imgtl-mono);
+      font-size: 10.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- INDEX ---------- */
+    .index {
+      padding: 58px 64px 62px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--imgtl-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--cyan-ink);
+    }
+    .sec-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .index-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 44px;
+    }
+    .idx {
+      display: grid;
+      grid-template-columns: 38px 128px 1fr;
+      gap: 10px;
+      padding: 19px 0 21px;
+      border-top: 1.5px solid var(--ink);
+      align-items: baseline;
+    }
+    .idx:nth-child(-n+2) { border-top-width: 0; padding-top: 8px; }
+    .idx .no {
+      font-family: var(--imgtl-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan-ink);
+    }
+    .idx h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .idx p {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* ---------- DARK BANDS ---------- */
+    .dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .dark .sec-label { color: var(--cyan); }
+    .dark .sec-label::after { background: var(--line-inv); }
+
+    /* ---------- GEAR ---------- */
+    .gear {
+      padding: 72px 64px 76px;
+      position: relative;
+    }
+    .gear::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 6px;
+      background: var(--cyan);
+    }
+    .gear-head {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.36fr .64fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .gear h2 {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+    .gear h2 em {
+      font-family: var(--imgtl-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--cyan);
+    }
+    .gear-head p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #c3ced5;
+      padding-bottom: 3px;
+    }
+    .gear-head p b { color: var(--paper); font-weight: 600; }
+
+    .compare {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .panel { position: relative; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      font-family: var(--imgtl-mono);
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .panel-head .verdict {
+      font-size: 10.5px;
+      color: var(--muted-inv);
+    }
+    .panel.on .panel-head .verdict { color: var(--cyan); }
+    .shot {
+      border: 1.5px solid var(--line-inv);
+      overflow: hidden;
+      background: #79a875;
+    }
+    .panel.on .shot { border-color: var(--cyan); }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .panel-cap {
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: #a9b7c0;
+    }
+    .panel.on .panel-cap { color: var(--paper); }
+    .gear-foot {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-inv);
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      font-family: var(--imgtl-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: .03em;
+      color: var(--muted-inv);
+    }
+    .gear-foot span:last-child { text-align: right; white-space: nowrap; }
+
+    /* ---------- TOAST ---------- */
+    .toast-sec {
+      padding: 72px 64px 76px;
+      background: var(--paper);
+    }
+    .toast-head {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.22fr .78fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .toast-sec h2 {
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.01;
+      letter-spacing: -.035em;
+    }
+    .toast-sec h2 em {
+      font-family: var(--imgtl-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.05em;
+      color: var(--cyan-ink);
+      letter-spacing: -.01em;
+    }
+    .toast-head p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      padding-bottom: 3px;
+    }
+    .toast-head p b { color: var(--ink); font-weight: 600; }
+
+    .toast-stage {
+      margin-top: 38px;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--cyan);
+      padding: 26px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ts-side {
+      width: 88px;
+      flex: none;
+      font-family: var(--imgtl-mono);
+      font-size: 10px;
+      line-height: 1.55;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted-inv);
+    }
+    .ts-side b {
+      display: block;
+      color: var(--cyan);
+      font-size: 15px;
+      letter-spacing: .02em;
+      margin-bottom: 3px;
+    }
+    .ts-side.r { text-align: right; }
+    .toast-shot {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .toast-shot img {
+      display: block;
+      width: 640px;
+      height: 124px;
+      image-rendering: pixelated;
+      border: 1px solid rgba(244,241,233,.2);
+    }
+    .toast-rules {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1.5px solid var(--ink);
+    }
+    .rule {
+      padding: 16px 18px 4px 0;
+    }
+    .rule + .rule { padding-left: 18px; border-left: 1px solid var(--line); }
+    .rule b {
+      display: block;
+      font-family: var(--imgtl-mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .rule span {
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    /* ---------- CONFIG + FOOTER ---------- */
+    .config {
+      padding: 72px 64px 0;
+      position: relative;
+    }
+    .config::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 6px;
+      background: var(--cyan);
+    }
+    .config-head {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 44px;
+      align-items: end;
+    }
+    .config h2 {
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -.035em;
+    }
+    .config h2 em {
+      font-family: var(--imgtl-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--cyan);
+    }
+    .config-head p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #c3ced5;
+      padding-bottom: 3px;
+    }
+    .config-head p b { color: var(--paper); font-weight: 600; }
+
+    .config-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 500px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .config-shot {
+      border: 1.5px solid var(--line-inv);
+      background: #6d86a0;
+      overflow: hidden;
+    }
+    .config-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .config-cap {
+      margin-top: 11px;
+      font-family: var(--imgtl-mono);
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      color: var(--muted-inv);
+      display: flex;
+      justify-content: space-between;
+    }
+    .term {
+      border: 1.5px solid var(--line-inv);
+      background: var(--ink-2);
+    }
+    .term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-inv);
+      font-family: var(--imgtl-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted-inv);
+    }
+    .term-head b { color: var(--cyan); font-weight: 600; }
+    .term-body {
+      padding: 8px 14px 12px;
+      font-family: var(--imgtl-mono);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .cmd {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(244,241,233,.07);
+    }
+    .cmd:last-child { border-bottom: 0; }
+    .cmd code { color: var(--paper); white-space: nowrap; }
+    .cmd code .sl { color: var(--cyan); }
+    .cmd code .arg { color: #8fd7e8; }
+    .cmd span { color: var(--muted-inv); font-size: 10.5px; align-self: center; line-height: 1.25; }
+    .keys {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-inv);
+    }
+    .keys-label {
+      font-family: var(--imgtl-mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted-inv);
+      margin-bottom: 8px;
+    }
+    .keyrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 3px 0;
+      font-size: 11.5px;
+      color: #c3ced5;
+    }
+    .keycap {
+      width: 24px; height: 24px;
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--imgtl-mono);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .saved {
+      margin-top: 14px;
+      border: 1.5px solid var(--line-inv);
+      border-left: 4px solid var(--cyan);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .saved b {
+      font-family: var(--imgtl-mono);
+      font-size: 9.5px;
+      letter-spacing: .12em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .saved span {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #b7c3cb;
+    }
+
+    .footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--line-inv);
+      padding: 30px 0 38px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 30px;
+      align-items: end;
+    }
+    .footer-brand { display: flex; gap: 14px; align-items: center; }
+    .footer-brand img {
+      width: 46px; height: 46px;
+      border: 1.5px solid var(--line-inv);
+      display: block;
+    }
+    .footer-brand b {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .footer-brand span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--muted-inv);
+    }
+    .footer-meta {
+      text-align: right;
+      font-family: var(--imgtl-mono);
+      font-size: 10.5px;
+      line-height: 1.7;
+      letter-spacing: .07em;
+      color: var(--muted-inv);
+    }
+    .footer-meta b { color: var(--cyan); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <img src="assets/icon.png" alt="">
+          <span>INVISTAGS</span>
+        </div>
+        <div class="topbar-meta"><b>Fabric mod</b> &nbsp;·&nbsp; Client-side &nbsp;·&nbsp; Minecraft 1.21.11 → 26.4</div>
+      </div>
+
+      <div class="eyebrow">Invisible players, back on screen</div>
+      <h1 class="wordmark">
+        <span>Invis</span><span class="w-tags">Tags</span><span class="w-dot">.</span>
+      </h1>
+
+      <div class="hero-lede">
+        <h2>Invisible players,<br><em>fully in view.</em></h2>
+        <p>Keeps the <b>nametag, skin and gear</b> of invisible players visible at full opacity — and raises a toast with their name and head when one comes within <b>64 blocks</b>.</p>
+      </div>
+
+      <div class="hero-diagram">
+        <div class="frame">
+          <img src="assets/hero-frame.png" alt="An invisible player rendered with nametag and skin visible">
+          <div class="mark m1"><div class="num">1</div></div>
+          <div class="mark m2"><div class="num">2</div></div>
+          <div class="mark m3"><div class="num">3</div></div>
+        </div>
+        <aside class="notes">
+          <div class="notes-head">In this frame</div>
+          <div class="note">
+            <div class="n">1</div>
+            <div>
+              <h3>Nametag</h3>
+              <p>Forced visible above an invisible player.</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="n">2</div>
+            <div>
+              <h3>Skin</h3>
+              <p>Rendered at full opacity, not ghosted.</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="n">3</div>
+            <div>
+              <h3>Potion swirl</h3>
+              <p>Still there. They really are invisible.</p>
+            </div>
+          </div>
+          <div class="notes-foot">Captured in-game · Minecraft 1.21.11</div>
+        </aside>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>64</b><span>block alert range</span></div>
+        <div class="stat"><b>6</b><span>runtime toggles</span></div>
+        <div class="stat"><b>5</b><span>MC versions supported</span></div>
+        <div class="stat"><b>0</b><span>server-side changes</span></div>
+      </div>
+    </section>
+
+    <!-- INDEX -->
+    <section class="index">
+      <div class="sec-label">What it does</div>
+      <div class="index-grid">
+        <div class="idx">
+          <div class="no">01</div>
+          <h3>Nametags</h3>
+          <p>Forced visible above invisible players, regardless of team rules or effects.</p>
+        </div>
+        <div class="idx">
+          <div class="no">02</div>
+          <h3>Skins</h3>
+          <p>Player body rendered at full opacity instead of the ghostly vanilla effect.</p>
+        </div>
+        <div class="idx">
+          <div class="no">03</div>
+          <h3>Gear reveal</h3>
+          <p>Re-applies last-seen armour and held items when a server strips them.</p>
+        </div>
+        <div class="idx">
+          <div class="no">04</div>
+          <h3>Proximity toast</h3>
+          <p>Name and skin head alert the first time someone invisible is within 64 blocks.</p>
+        </div>
+        <div class="idx">
+          <div class="no">05</div>
+          <h3>Invisible mobs</h3>
+          <p>Optional reveal for invisible mobs; custom-named ones also show nametags.</p>
+        </div>
+        <div class="idx">
+          <div class="no">06</div>
+          <h3>Config &amp; keys</h3>
+          <p>Cloth Config screen, <code>/invis</code> commands and two keybinds — no restart.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEAR -->
+    <section class="gear dark">
+      <div class="sec-label">01 / Gear reveal</div>
+      <div class="gear-head">
+        <h2>Servers strip the gear.<br>InvisTags <em>remembers it.</em></h2>
+        <p>Vanilla hides only the player model — armour and held items stay visible. Some servers send <b>empty equipment packets</b> instead. InvisTags caches the six slots while a player is visible and re-applies them while that player is invisible.</p>
+      </div>
+
+      <div class="compare">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Without InvisTags</span>
+            <span class="verdict">Gear packets stripped</span>
+          </div>
+          <div class="shot"><img src="assets/gear-off.png" alt="Invisible player with no armour or held items"></div>
+          <div class="panel-cap">The client has nothing to draw — only the skin and nametag remain.</div>
+        </div>
+        <div class="panel on">
+          <div class="panel-head">
+            <span>With InvisTags</span>
+            <span class="verdict">Last-seen gear restored</span>
+          </div>
+          <div class="shot"><img src="assets/gear-on.png" alt="Invisible player wearing restored diamond armour and holding a shield"></div>
+          <div class="panel-cap">Diamond armour and the shield come back on the invisible player.</div>
+        </div>
+      </div>
+
+      <div class="gear-foot">
+        <span>Six equipment slots cached while visible, re-applied for the render pass while invisible.</span>
+        <span>Works for gear your client has seen since joining.</span>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <section class="toast-sec">
+      <div class="sec-label">02 / Proximity toast</div>
+      <div class="toast-head">
+        <h2>Someone invisible<br>is <em>64 blocks away.</em><br>Now you know.</h2>
+        <p>The first time an invisible player comes within 64 blocks, a system toast shows their <b>name and skin head</b>. A player is announced once per invisibility episode — the alert re-arms when they become visible again.</p>
+      </div>
+
+      <div class="toast-stage">
+        <div class="ts-side">
+          <b>64 blocks</b>
+          first sighting
+        </div>
+        <div class="toast-shot">
+          <img src="assets/toast.png" alt="Toast notification: Siftbot is invisible nearby, with a player head icon">
+        </div>
+        <div class="ts-side r">
+          <b>Once</b>
+          per episode
+        </div>
+      </div>
+
+      <div class="toast-rules">
+        <div class="rule">
+          <b>Re-arms on visible</b>
+          <span>Becoming visible forgets the player immediately for a fresh alert later.</span>
+        </div>
+        <div class="rule">
+          <b>Brief range gaps</b>
+          <span>Leaving tracked range for 5 seconds keeps the episode — no repeat toast.</span>
+        </div>
+        <div class="rule">
+          <b>Independent toggle</b>
+          <span>Use the toast on its own, without forcing skins or nametags to render.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIG -->
+    <section class="config dark">
+      <div class="sec-label">03 / Config &amp; commands</div>
+      <div class="config-head">
+        <h2>Tune it mid-game.<br><em>No restart.</em></h2>
+        <p>Every feature is toggleable at runtime. Open the <b>Cloth Config screen</b> from Mod Menu, the <b>O</b> keybind, or <code>/invis config</code>. Remember state is on by default, so your last toggles survive a relaunch.</p>
+      </div>
+
+      <div class="config-grid">
+        <div>
+          <div class="config-shot">
+            <img src="assets/config.png" alt="InvisTags Cloth Config screen with six feature toggles">
+          </div>
+          <div class="config-cap">
+            <span>Cloth Config screen</span>
+            <span>6 toggles · saved on change</span>
+          </div>
+          <div class="saved">
+            <b>Remember<br>state</b>
+            <span>On by default — toggles persist in <code>config/invistags.json</code> and come back on the next launch.</span>
+          </div>
+        </div>
+
+        <div class="term">
+          <div class="term-head">
+            <span><b>/invis</b> command</span>
+            <span>in-game</span>
+          </div>
+          <div class="term-body">
+            <div class="cmd"><code><span class="sl">/invis</span></code><span>Show current state</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> config</code><span>Open config screen</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> skin <span class="arg">&lt;true|false&gt;</span></code><span>Reveal skins</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> nametag <span class="arg">&lt;true|false&gt;</span></code><span>Show nametags</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> gear <span class="arg">&lt;true|false&gt;</span></code><span>Restore last-seen gear</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> toast <span class="arg">&lt;true|false&gt;</span></code><span>Proximity toast</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> mobs <span class="arg">&lt;true|false&gt;</span></code><span>Reveal invisible mobs</span></div>
+            <div class="cmd"><code><span class="sl">/invis</span> remember <span class="arg">&lt;true|false&gt;</span></code><span>Persist toggles</span></div>
+            <div class="keys">
+              <div class="keys-label">Keybinds</div>
+              <div class="keyrow"><span class="keycap">I</span><span>Toggle skin + nametag + gear together</span></div>
+              <div class="keyrow"><span class="keycap">O</span><span>Open the InvisTags config screen</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-brand">
+          <img src="assets/icon.png" alt="">
+          <div>
+            <b>InvisTags</b>
+            <span>Client-side Fabric mod. If your client receives the entity, you can see it.</span>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <b>MODRINTH / mod/invistags</b><br>
+          1.21.11 · 26.1.2 · 26.2 · 26.3 · 26.4<br>
+          Fabric API · Cloth Config · Mod Menu optional
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
