@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1920px">
+  <meta name="imgtl:height" content="1080px">
+  <link rel="stylesheet" href="/__imgtl/effects.css">
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('assets/fonts/montserrat-normal-latin.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('assets/fonts/montserrat-italic-latin.woff2') format('woff2');
+      font-style: italic;
+      font-weight: 100 900;
+      font-display: block;
+    }
+    :root {
+      --white: #ffffff;
+      --ink: #07142c;
+      --muted: #5a6880;
+      --blue: #0a63ff;
+      --blue-dark: #062b8f;
+      --blue-soft: #f4f8ff;
+      --line: rgba(7, 20, 44, .12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--white); }
+    body {
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .blue { color: var(--blue); }
+
+    .page {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      padding: 40px 72px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+      height: 52px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+    .brand b {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1;
+    }
+    .brand b span { color: var(--blue); }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .top-meta .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+    .top-meta b { color: var(--ink); font-weight: 800; }
+    .top-meta .sep { color: rgba(7, 20, 44, .28); }
+
+    /* ---------- MAIN ---------- */
+    .main {
+      position: relative;
+      margin-top: 28px;
+      height: 608px;
+      flex: none;
+    }
+    .left {
+      position: relative;
+      z-index: 2;
+      width: 610px;
+      padding-top: 42px;
+    }
+    h1 {
+      font-size: 84px;
+      font-weight: 800;
+      line-height: .93;
+      letter-spacing: -.055em;
+      color: var(--ink);
+    }
+    /* ---------- BLUE STAGE ---------- */
+    .stage {
+      position: absolute;
+      top: 0;
+      right: -72px;
+      width: 1220px;
+      height: 608px;
+      z-index: 1;
+    }
+    .blue-field {
+      position: absolute;
+      inset: 0;
+      border-radius: 54px 0 0 54px;
+      background: var(--blue);
+    }
+    .stage-row {
+      position: absolute;
+      left: 250px;
+      top: 24px;
+      width: 930px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .hero-shot {
+      position: absolute;
+      left: 250px;
+      top: 58px;
+      width: 930px;
+      height: 494px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.45);
+      background: #79a875;
+    }
+    .hero-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- GALLERY ---------- */
+    .gallery {
+      margin-top: 28px;
+      height: 284px;
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .gitem { min-width: 0; }
+    .gitem-head {
+      height: 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .gnum {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      color: var(--blue);
+    }
+    .gtitle {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      color: var(--ink);
+    }
+    .shot {
+      position: relative;
+      height: 284px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--blue-soft);
+      border: 1px solid var(--line);
+    }
+    .shot > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .geo img { object-position: 50% 46%; }
+    .mob img { object-position: 50% 50%; }
+    .config img { object-position: 50% 46%; }
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--ink);
+    }
+    .duo-half {
+      position: relative;
+      overflow: hidden;
+      background: #79a875;
+    }
+    .duo-half img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 44%;
+      display: block;
+    }
+    .duo-half.on::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--blue);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .duo-label {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(4, 16, 44, .86);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1;
+    }
+    .duo-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+    }
+    .duo-half.on .duo-label::before { background: #7bb0ff; }
+
+    .toast-shot {
+      background: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toast-shot img {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/logo-icon-alt-ghost-1024.png" alt="">
+        <b>InvisTags<span>.</span></b>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="left">
+        <h1>Invisible<br>players,<br><span class="blue">fully rendered.</span></h1>
+      </div>
+
+      <div class="stage">
+        <div class="blue-field"></div>
+        <div class="stage-row">
+          <span>In-game capture</span>
+          <span>Siftbot, invisible</span>
+        </div>
+        <div class="hero-shot">
+          <img src="assets/hero-frame.png" alt="Invisible player Siftbot shown with nametag, diamond armour and shield">
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="gitem">
+        <div class="shot duo">
+          <div class="duo-half">
+            <img src="assets/gear-off.png" alt="Invisible player with no armour or held items">
+            <span class="duo-label">Stripped</span>
+          </div>
+          <div class="duo-half on">
+            <img src="assets/gear-on.png" alt="Invisible player with diamond armour and shield restored">
+            <span class="duo-label">Restored</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gitem">
+        <div class="shot toast-shot">
+          <img src="assets/toast.png" alt="Toast: Siftbot is invisible nearby, with Siftbot's skin head">
+        </div>
+      </div>
+
+      <div class="gitem">
+        <div class="shot mob">
+          <img src="assets/mob-card.png" alt="Invisible husk named Spotted shown with its nametag">
+        </div>
+      </div>
+
+      <div class="gitem">
+        <div class="shot config">
+          <img src="assets/config.png" alt="InvisTags Cloth Config screen with six toggles">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

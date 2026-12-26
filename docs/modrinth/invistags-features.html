@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="imgtl:width" content="1000px">
-  <meta name="imgtl:height" content="4153px">
+  <meta name="imgtl:height" content="4075px">
   <link rel="stylesheet" href="/__imgtl/effects.css">
   <style>
     @font-face {
@@ -130,48 +130,9 @@
       letter-spacing: -.055em;
     }
 
-    .stats {
-      margin-top: 36px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
-    }
-    .stat {
-      position: relative;
-      padding-right: 14px;
-    }
-    .stat + .stat { padding-left: 20px; }
-    .stat + .stat::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 6px;
-      bottom: 4px;
-      width: 1px;
-      background: var(--line);
-    }
-    .stat b {
-      display: block;
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: -.05em;
-      line-height: .95;
-    }
-    .stat span {
-      display: block;
-      margin-top: 8px;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
     /* ---------- BLUE SHOWCASE ---------- */
     .showcase {
-      margin-top: 34px;
+      margin-top: 38px;
       padding: 26px 28px 28px;
       border-radius: 32px;
       background: var(--blue);
@@ -372,32 +333,20 @@
     }
     .toast-stage {
       margin-top: 30px;
-      padding: 30px 26px;
+      padding: 32px 28px;
       border-radius: 26px;
       background: var(--blue-dark);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: #fff;
+      justify-content: center;
     }
-    .ts-side {
-      width: 128px;
-      flex: none;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -.01em;
-    }
-    .ts-side.r { text-align: right; }
     .toast-shot {
-      flex: 1;
       display: flex;
       justify-content: center;
     }
     .toast-shot img {
       display: block;
-      width: 560px;
+      width: 632px;
       height: auto;
       image-rendering: pixelated;
       border: 1px solid rgba(255,255,255,.28);
@@ -687,13 +636,6 @@
 
       <h1>Invisible players,<br><span class="blue">fully rendered.</span></h1>
 
-      <div class="stats">
-        <div class="stat"><b>64</b><span>block alert</span></div>
-        <div class="stat"><b>6</b><span>toggles</span></div>
-        <div class="stat"><b>5</b><span>versions</span></div>
-        <div class="stat"><b>0</b><span>server changes</span></div>
-      </div>
-
       <div class="showcase">
         <div class="show-top">
           <span class="tag">Example capture</span>
@@ -728,17 +670,15 @@
       <p class="sec-desc">Shows a toast when an invisible player is within 64 blocks.</p>
 
       <div class="toast-stage">
-        <div class="ts-side">64 blocks</div>
         <div class="toast-shot">
           <img src="assets/toast.png" alt="Toast notification: Siftbot is invisible nearby, with a player head icon">
         </div>
-        <div class="ts-side r">Once per episode</div>
       </div>
 
       <div class="toast-rules">
-        <div class="rule"><b>01</b>Re-arms on visible</div>
-        <div class="rule"><b>02</b>5-second grace</div>
-        <div class="rule"><b>03</b>Independent toggle</div>
+        <div class="rule"><b>01</b>One toast per invisible player</div>
+        <div class="rule"><b>02</b>Re-arms when visible again</div>
+        <div class="rule"><b>03</b>Re-arms after 5s out of range</div>
       </div>
     </section>
 
