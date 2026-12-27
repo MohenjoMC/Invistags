@@ -121,20 +121,6 @@
       border-radius: 54px 0 0 54px;
       background: var(--blue);
     }
-    .stage-row {
-      position: absolute;
-      left: 250px;
-      top: 24px;
-      width: 930px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
     .hero-shot {
       position: absolute;
       left: 250px;
@@ -225,33 +211,6 @@
       z-index: 2;
       pointer-events: none;
     }
-    .duo-label {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: rgba(4, 16, 44, .86);
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #fff;
-      line-height: 1;
-    }
-    .duo-label::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.55);
-    }
-    .duo-half.on .duo-label::before { background: #7bb0ff; }
-
     .toast-shot {
       background: var(--blue-dark);
       display: flex;
@@ -284,10 +243,6 @@
 
       <div class="stage">
         <div class="blue-field"></div>
-        <div class="stage-row">
-          <span>In-game capture</span>
-          <span>Siftbot, invisible</span>
-        </div>
         <div class="hero-shot">
           <img src="assets/hero-frame.png" alt="Invisible player Siftbot shown with nametag, diamond armour and shield">
         </div>
@@ -299,11 +254,9 @@
         <div class="shot duo">
           <div class="duo-half">
             <img src="assets/gear-off.png" alt="Invisible player with no armour or held items">
-            <span class="duo-label">Stripped</span>
           </div>
           <div class="duo-half on">
             <img src="assets/gear-on.png" alt="Invisible player with diamond armour and shield restored">
-            <span class="duo-label">Restored</span>
           </div>
         </div>
       </div>
