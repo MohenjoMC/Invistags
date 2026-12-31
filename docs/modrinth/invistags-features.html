@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="imgtl:width" content="1000px">
-  <meta name="imgtl:height" content="3435px">
+  <meta name="imgtl:height" content="3583px">
   <link rel="stylesheet" href="/__imgtl/effects.css">
   <style>
     @font-face {
@@ -44,6 +44,16 @@
       overflow: hidden;
     }
     .blue { color: var(--blue); }
+    .sec-desc {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .sec-desc.light { color: rgba(255, 255, 255, .84); }
     /* ---------- HERO ---------- */
     .hero {
       position: relative;
@@ -430,6 +440,7 @@
     <!-- GEAR -->
     <section class="gear">
       <h2>Gear restore</h2>
+      <p class="sec-desc light">Invisible players still render their armour and held items.</p>
       <div class="compare">
         <div class="panel">
           <div class="panel-head">Without InvisTags</div>
@@ -445,6 +456,7 @@
     <!-- TOAST -->
     <section class="toast-sec">
       <h2>Notification</h2>
+      <p class="sec-desc">Shows a toast when an invisible player is within 64 blocks.</p>
       <div class="toast-stage">
         <div class="toast-shot">
           <img src="assets/toast.png" alt="Toast notification: Siftbot is invisible nearby, with a player head icon">
@@ -456,6 +468,7 @@
     <!-- CONFIG -->
     <section class="config">
       <h2>Config</h2>
+      <p class="sec-desc">Toggle features in the config screen.</p>
       <div class="config-shot">
         <img src="assets/config.png" alt="InvisTags Cloth Config screen with six feature toggles">
       </div>
@@ -464,6 +477,7 @@
     <!-- COMMANDS -->
     <section class="commands">
       <h2>Commands</h2>
+      <p class="sec-desc">Use /invis in chat to open the config or change a toggle.</p>
       <div class="board">
         <div class="cols">
           <div>Command</div>
